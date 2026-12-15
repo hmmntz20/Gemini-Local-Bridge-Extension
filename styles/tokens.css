@@ -1,0 +1,89 @@
+:root {
+  --lfb-bg-surface: #0f172a;
+  --lfb-bg-surface-alpha: rgba(15, 23, 42, 0.96);
+  --lfb-bg-deep: #020617;
+  --lfb-bg-footer: #0b1120;
+  --lfb-bg-elevated: #1e293b;
+  --lfb-bg-hover: #334155;
+
+  --lfb-border: #334155;
+  --lfb-border-subtle: #1e293b;
+
+  --lfb-text: #f8fafc;
+  --lfb-text-muted: #94a3b8;
+  --lfb-text-dim: #cbd5e1;
+
+  /* Primary CTA: Light Slate high-contrast (pengganti biru & ungu) */
+  --lfb-primary: #f1f5f9;
+  --lfb-primary-hover: #ffffff;
+  --lfb-primary-border: #cbd5e1;
+  --lfb-primary-text: #0f172a;
+
+  /* Active / Success: Emerald Green */
+  --lfb-success: #059669;
+  --lfb-success-hover: #047857;
+  --lfb-success-border: #10b981;
+
+  /* Warning / Pending: Amber Orange */
+  --lfb-warn: #b45309;
+  --lfb-warn-hover: #92400e;
+  --lfb-warn-border: #d97706;
+
+  /* Error / Danger: Rose Red */
+  --lfb-danger: #be123c;
+  --lfb-danger-hover: #9f1239;
+  --lfb-danger-border: #e11d48;
+
+  --lfb-font-sans: system-ui, -apple-system, sans-serif;
+  --lfb-font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.lfb-btn {
+  border: 1px solid var(--lfb-border);
+  background: var(--lfb-bg-elevated);
+  color: var(--lfb-text);
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-family: var(--lfb-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, opacity 0.15s, color 0.15s;
+  white-space: nowrap;
+}
+.lfb-btn:hover { background: var(--lfb-bg-hover); }
+.lfb-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+
+.lfb-btn-primary {
+  background: var(--lfb-primary);
+  border-color: var(--lfb-primary-border);
+  color: var(--lfb-primary-text);
+}
+.lfb-btn-primary:hover {
+  background: var(--lfb-primary-hover);
+  border-color: #ffffff;
+}
+
+.lfb-btn-success { background: var(--lfb-success); border-color: var(--lfb-success-border); color: var(--lfb-text); }
+.lfb-btn-success:hover { background: var(--lfb-success-hover); }
+.lfb-btn-warn { background: var(--lfb-warn); border-color: var(--lfb-warn-border); color: var(--lfb-text); }
+.lfb-btn-warn:hover { background: var(--lfb-warn-hover); }
+.lfb-btn-danger { background: var(--lfb-danger); border-color: var(--lfb-danger-border); color: var(--lfb-text); }
+.lfb-btn-danger:hover { background: var(--lfb-danger-hover); }
+.lfb-btn-sm { padding: 3px 8px; font-size: 11px; }
+
+.lfb-badge {
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  flex-shrink: 0;
+}
+.lfb-badge-patch { background: #064e3b; color: #6ee7b7; }
+.lfb-badge-full { background: #1e293b; color: #e2e8f0; border: 1px solid #475569; }
+.lfb-badge-tool { background: #334155; color: #f8fafc; }
+.lfb-badge-tool-write { background: #881337; color: #fecdd3; }
+.lfb-badge-dirty { background: #78350f; color: #fde68a; }
+.lfb-badge-clean { background: #064e3b; color: #6ee7b7; }
+.lfb-badge-applied { background: #0f172a; color: #6ee7b7; border: 1px solid #059669; }

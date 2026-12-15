@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Gemini Local File Bridge By Neon",
+  "version": "3.4.0",
+  "description": "Modular Agentic Local File Bridge: 3 Mode Agent (Manual, Semi-Auto, Auto), Tombol Terminal Mandiri, Tree View & Search File, Virtual File Attachment, dan Checkpoint Undo.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "http://127.0.0.1:4321/*",
+    "http://localhost:4321/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://gemini.google.com/*"],
+      "css": [
+        "styles/tokens.css",
+        "styles/dock.css",
+        "styles/modals.css"
+      ],
+      "js": [
+        "config/constants.js",
+        "config/ignored.js",
+        "config/prompts.js",
+        "src/state.js",
+        "src/dom.js",
+        "src/storage.js",
+        "src/fs.js",
+        "src/gemini.js",
+        "src/sync.js",
+        "src/patch.js",
+        "src/tools.js",
+        "src/ui/terminal-modal.js",
+        "src/ui/dock.js",
+        "src/ui/explore.js",
+        "src/ui/sync-modal.js",
+        "src/ui/codebar.js",
+        "src/main.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

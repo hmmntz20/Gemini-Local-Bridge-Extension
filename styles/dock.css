@@ -1,0 +1,360 @@
+.lfb-dock {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 999990;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--lfb-font-sans);
+  font-size: 12px;
+  color: var(--lfb-text);
+}
+
+/* Daftar ikon drop-up ke atas */
+.lfb-dock-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  background: var(--lfb-bg-surface-alpha);
+  border: 1px solid var(--lfb-border);
+  border-radius: 999px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transform-origin: bottom center;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.lfb-dock-collapsed .lfb-dock-content {
+  opacity: 0;
+  transform: translateY(12px) scale(0.92);
+  pointer-events: none;
+  visibility: hidden;
+  position: absolute;
+  bottom: calc(100% + 10px);
+}
+
+/* Tombol utama di kanan bawah */
+.lfb-dock-toggle {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--lfb-bg-surface-alpha);
+  border: 1px solid var(--lfb-border);
+  color: var(--lfb-text);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.52);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: background 0.16s, border-color 0.16s, transform 0.18s;
+}
+
+.lfb-dock-toggle:hover {
+  background: var(--lfb-bg-elevated);
+  border-color: var(--lfb-success-border);
+}
+
+.lfb-dock-toggle-connected {
+  border-color: var(--lfb-success-border);
+}
+
+.lfb-dock-toggle svg {
+  width: 20px;
+  height: 20px;
+  transition: transform 0.2s ease;
+}
+
+.lfb-dock:not(.lfb-dock-collapsed) .lfb-dock-toggle svg {
+  transform: rotate(180deg);
+}
+
+.lfb-dock-toggle-dot::after {
+  content: '';
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #f59e0b;
+  border: 2px solid var(--lfb-bg-surface);
+}
+
+/* Tombol ikon di dalam menu drop-up */
+.lfb-icon-btn {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--lfb-border);
+  background: var(--lfb-bg-elevated);
+  color: var(--lfb-text);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.15s, color 0.15s;
+}
+
+.lfb-icon-btn:hover {
+  background: var(--lfb-bg-hover);
+  transform: scale(1.06);
+}
+
+.lfb-icon-btn svg {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Status terkunci sebelum folder proyek dipilih (tooltip tetap jelas saat hover) */
+.lfb-icon-btn.lfb-is-disabled,
+.lfb-icon-btn:disabled {
+  background: var(--lfb-bg-deep);
+  border-color: var(--lfb-border-subtle);
+  color: var(--lfb-text-muted);
+  cursor: not-allowed;
+  transform: none;
+}
+
+.lfb-icon-btn.lfb-is-disabled:hover,
+.lfb-icon-btn:disabled:hover {
+  background: var(--lfb-bg-deep);
+  border-color: var(--lfb-border-subtle);
+  transform: none;
+}
+
+.lfb-icon-btn.lfb-is-disabled svg,
+.lfb-icon-btn.lfb-is-disabled .lfb-icon-dot,
+.lfb-icon-btn.lfb-is-disabled .lfb-icon-badge {
+  opacity: 0.32;
+}
+
+.lfb-icon-btn.lfb-btn-primary {
+  background: var(--lfb-primary);
+  border-color: var(--lfb-primary-border);
+  color: var(--lfb-primary-text);
+}
+.lfb-icon-btn.lfb-btn-primary:hover {
+  background: var(--lfb-primary-hover);
+  border-color: #ffffff;
+}
+.lfb-icon-btn.lfb-btn-success {
+  background: var(--lfb-success);
+  border-color: var(--lfb-success-border);
+  color: var(--lfb-text);
+}
+.lfb-icon-btn.lfb-btn-success:hover { background: var(--lfb-success-hover); }
+.lfb-icon-btn.lfb-btn-warn {
+  background: var(--lfb-warn);
+  border-color: var(--lfb-warn-border);
+  color: var(--lfb-text);
+}
+.lfb-icon-btn.lfb-btn-warn:hover { background: var(--lfb-warn-hover); }
+.lfb-icon-btn.lfb-btn-danger {
+  background: var(--lfb-danger);
+  border-color: var(--lfb-danger-border);
+  color: var(--lfb-text);
+}
+.lfb-icon-btn.lfb-btn-danger:hover { background: var(--lfb-danger-hover); }
+
+/* Tooltip nama menu saat hover (muncul di sebelah kiri ikon) */
+.lfb-tooltip {
+  position: absolute;
+  right: calc(100% + 12px);
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  padding: 5px 10px;
+  border-radius: 8px;
+  background: rgba(2, 6, 23, 0.96);
+  border: 1px solid var(--lfb-border);
+  color: var(--lfb-text);
+  font-family: var(--lfb-font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+  z-index: 999993;
+}
+
+.lfb-icon-btn.lfb-is-disabled .lfb-tooltip {
+  color: var(--lfb-text-muted);
+  border-color: var(--lfb-border-subtle);
+}
+
+.lfb-icon-btn:hover .lfb-tooltip,
+.lfb-icon-btn:focus-visible .lfb-tooltip,
+.lfb-dock-toggle:hover .lfb-tooltip,
+.lfb-dock-toggle:focus-visible .lfb-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* Sembunyikan tooltip tombol Agent ketika panel 3 mode sedang terbuka */
+.lfb-agent-wrap.lfb-agent-open .lfb-icon-btn .lfb-tooltip {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Indikator status kecil pada pojok ikon */
+.lfb-icon-dot {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #64748b;
+  border: 2px solid var(--lfb-bg-surface);
+}
+
+.lfb-icon-dot-online {
+  background: #10b981;
+  box-shadow: 0 0 6px rgba(16, 185, 129, 0.85);
+}
+
+.lfb-icon-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: #f59e0b;
+  color: #020617;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 17px;
+  text-align: center;
+  border: 2px solid var(--lfb-bg-surface);
+  box-sizing: border-box;
+}
+
+.lfb-icon-badge-mode {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-color: var(--lfb-border);
+}
+
+.lfb-icon-badge-danger {
+  background: #f43f5e;
+  color: #ffffff;
+}
+
+/* Panel Pilihan 3 Mode Agent (muncul di sebelah kiri ikon Agent) */
+.lfb-agent-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lfb-agent-menu {
+  position: absolute;
+  right: calc(100% + 14px);
+  bottom: 0;
+  width: 272px;
+  background: var(--lfb-bg-surface);
+  border: 1px solid var(--lfb-border);
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  z-index: 999994;
+}
+
+.lfb-agent-menu-title {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--lfb-text-muted);
+  padding: 2px 6px 4px;
+}
+
+.lfb-agent-option {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-align: left;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--lfb-border-subtle);
+  background: var(--lfb-bg-deep);
+  color: var(--lfb-text);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.lfb-agent-option:hover {
+  background: var(--lfb-bg-elevated);
+  border-color: var(--lfb-border);
+}
+
+.lfb-agent-option-active {
+  border-color: var(--lfb-success-border);
+  background: rgba(5, 150, 105, 0.16);
+}
+
+.lfb-agent-option-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.lfb-agent-option-desc {
+  font-size: 11px;
+  color: var(--lfb-text-muted);
+  line-height: 1.35;
+}
+
+/* Geser toast sedikit ke kiri agar tidak menumpuk dengan kolom drop-up */
+.lfb-toast-wrap {
+  position: fixed;
+  right: 78px;
+  bottom: 18px;
+  z-index: 999999;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 400px;
+}
+
+.lfb-toast {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-family: var(--lfb-font-sans);
+  font-size: 13px;
+  color: var(--lfb-text);
+  background: var(--lfb-bg-elevated);
+  border: 1px solid #475569;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+}
+
+.lfb-toast-ok { border-color: #10b981; background: #064e3b; }
+.lfb-toast-err { border-color: #f43f5e; background: #881337; }
+.lfb-toast-warn { border-color: #f59e0b; background: #78350f; }

@@ -1,0 +1,25 @@
+# Local File Bridge — Token & Terminal Logs
+.lfb-token
+**/.lfb-token
+.lfb-terminal.log
+**/.lfb-terminal.log
+*.log
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies & Build
+node_modules/
+dist/
+build/
+.next/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
